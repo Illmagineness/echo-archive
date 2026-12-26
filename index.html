@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回声档案：第七频道 · ECHO ARCHIVE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand" id="btnHome" title="返回控制台">
+    <div class="mark">◈</div>
+    <div>
+      <h1>回声档案 · 第七频道</h1>
+      <div class="sub">ECHO ARCHIVE // CHANNEL SEVEN · 2149</div>
+    </div>
+  </div>
+  <div class="hud">
+    <span class="item">档案 <b id="hudPages">5/60</b></span>
+    <span class="item">调查 <b id="hudTime">0.0h</b></span>
+    <span class="item">等级 <b id="hudLevel">Lv.1</b></span>
+    <span class="item"><span class="xp-bar"><i id="hudXp" style="width:0%"></i></span></span>
+    <span class="item" style="color:#c88282">侵蚀 <b id="hudErosion" style="color:#e07a7a">0%</b></span>
+    <span class="item" id="hudPoints" style="display:none;color:var(--amber)">属性点 <b id="hudPt">0</b></span>
+  </div>
+  <div class="hbtns">
+    <button class="ib" id="btnNotes">笔记</button>
+    <button class="ib" id="btnSound">音效 开</button>
+    <button class="ib" id="btnAmbient">环境音 关</button>
+    <button class="ib" id="btnHelp">调查手册</button>
+    <button class="ib" id="btnReset">重开</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-label">终端导航 / MODULES</div>
+    <div id="navBox"></div>
+    <div class="rail-foot">
+      当前章节：<b id="railChapter">01 到岗</b><br>
+      距销毁 <b>05.17 02:00</b><br>
+      旧站检索器仅识别文档中出现的词。<br>
+      <b style="color:#c88282">每 47 分钟一次载波</b>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="searchbar">
+      <span class="si">⌕</span>
+      <input id="searchInput" placeholder="输入文档中出现的关键词以调出隐藏档案…" autocomplete="off" aria-label="关键词检索">
+      <button class="btn primary" id="btnSearch">检索</button>
+    </div>
+    <div class="search-hint" id="searchHint">提示：点击正文中的 <b>琥珀色虚线词</b> 可直接检索；英文答案与中文别名同样有效。</div>
+    <div class="echo-warning" id="echoWarning"></div>
+    <div id="viewBox"></div>
+  </main>
+</div>
+
+<div class="drawer" id="notesDrawer">
+  <div class="dh"><span>调查笔记 / SCRATCHPAD</span><button class="btn small" id="btnCloseNotes">收起</button></div>
+  <textarea id="notesText" placeholder="记录关键词、页码、密码与人物证词… 自动保存至本机。"></textarea>
+</div>
+
+<div class="overlay" id="helpOverlay">
+  <div class="modal">
+    <h3>调查手册 / FIELD MANUAL</h3>
+    <p>你扮演档案修复员 <b>沈渡</b>（代号「拾音者」），受匿名委托在白沙监听站销毁旧档前查清 2102.11.17 03:12 的真相与值班员周砚的下落。</p>
+    <ol>
+      <li><b>关键词检索</b>：阅读已解锁的文档，点选虚线关键词，或在顶部搜索框输入，即可调出隐藏页面。页眉标注「PAGE xx / 60」。</li>
+      <li><b>密码工作台</b>：六段加密报文对应六种古典密码（凯撒、单表替换、维吉尼亚、摩尔斯、栅栏+倒序、培根波形），配备可用分析工具；破译后提交关键词可解锁新档案。</li>
+      <li><b>人物询问</b>：与六名关系人对话，选择会影响信任度与可用线索；部分选项需要证据支持。</li>
+      <li><b>调查成长</b>：发现页面、检索、破译、询问均获得经验。升级后自行分配 <b>洞察 / 破译 / 权限</b> 属性点，高属性可解锁隐藏段落与机密档案。</li>
+      <li><b>线索板与结局</b>：收集 13 份证据卡，在 02:00 前提交四项最终推理。答案、证据完整度、EX 彩蛋与属性共同决定 5 种结局。</li>
+    </ol>
+    <p style="color:var(--muted);font-size:12px">全篇 60 页拟真档案/论坛/邮件/公示网、6 道密码、6 名关系人、13 份核心证据、5 个结局与 8 个 EX 彩蛋；随调查推进，终端会出现「信号侵蚀」与后写批注。进度与笔记自动保存在浏览器本地，无需联网或安装。</p>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn primary" id="btnCloseHelp">开始调查</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modalOverlay"><div class="modal" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="horror-ext.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
